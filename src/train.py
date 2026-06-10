@@ -1,3 +1,6 @@
+# Iris Flower Decision Tree Classifier 
+## This is a notebook for training a Decision Tree Classifier for prediciting the species of Iris flowers depending on their petal and sepal dimensions. There are 3 different species of Iris we require the model to determine, (Setosa, Versicolor, and Virginica). The workflow comprises of loading the dataset, creating a train / test split, training the decision tree model, and evaluating its performance.                                                                                
+
 from sklearn.datasets import load_iris
 iris = load_iris()
 X = iris.data
@@ -32,6 +35,7 @@ for row in matrix:
     print(row)
 
 import matplotlib.pyplot as plt
+import joblib
 import os
 
 os.makedirs("outputs", exist_ok=True)
@@ -43,6 +47,7 @@ plt.colorbar()
 plt.savefig("outputs/confusion_matrix.png")
 plt.close()
 
+joblib.dump(model, "outputs/iris_model.joblib")
 
 print()
 
@@ -58,3 +63,6 @@ print()
 
 from sklearn.tree import export_text
 print(f"Tree Visualisation:\n{export_text(model, feature_names=iris.feature_names)}")
+
+# Markdown 
+## The Decision Tree Classifier performed exceptionally well on this dataset, achieving 100% accuracy on the test set. As can be seen from the feature importance results, petal length is the more dominant of the features for classification, petal width and sepal width play a small part in determining the species and sepal length is completely ignored. This aligns with known patterns in the Iris dataset, where petal measurements are known to provide the clearest separation between species.
