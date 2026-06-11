@@ -40,10 +40,18 @@ import os
 
 os.makedirs("outputs", exist_ok=True)
 
-plt.imshow(matrix, cmap="Blues")
+plt.imshow(matrix, cmap="Spectral")
 plt.title("Confusion Matrix")
 plt.colorbar()
 
+for i in range(len(matrix)):
+    for j in range(len(matrix[i])):
+        plt.text(j, i, matrix[i][j], ha="center", va="center", color="black", fontsize=12, fontweight="bold")
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+
+plt.tight_layout()
 plt.savefig("outputs/confusion_matrix.png")
 plt.close()
 
